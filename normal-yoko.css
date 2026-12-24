@@ -1,0 +1,138 @@
+/* =========================================
+    基本設定・背景透過
+   ========================================= */
+body {
+    background-color: rgba(0, 0, 0, 0) !important;
+    margin: 0px auto !important;
+    overflow: hidden !important;
+}
+
+::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* =========================================
+   盤面エリアの調整（背景・駒・パネル・カットインはそのまま表示）
+   ========================================= */
+div[tabindex="0"] {
+    width: 100% !important;
+    right: 0 !important;
+}
+
+div[style^="touch-action"] > div[style^="transform: translate"] > div[style^="transform: scale"] > div:first-child {
+    outline: none !important;
+}
+
+[role="tooltip"] > div {
+    font-size: 1.3rem !important;
+    max-width: 1280px !important;
+}
+
+/* =========================================
+  　固定UI・モーダル類の非表示（吹き出しとダイスは保護）
+   ========================================= */
+header.MuiAppBar-positionFixed,
+.MuiDrawer-root.MuiDrawer-docked,
+button.MuiFab-root,
+.MuiPaper-elevation5,
+.MuiSnackbar-root,
+[role="presentation"]:not(.MuiSnackbar-root) {
+    display: none !important;
+}
+
+/* =========================================
+    四隅の不要UI個別非表示（直下指定「>」で盤面・ダイス・吹き出しを保護）
+   ========================================= */
+div:has(> button[aria-label="Ctrl + ドラッグ"]),
+div:has(> button[aria-label="拡大"]),
+div:has(> button[aria-label="縮小"]),
+div:has(> .MuiButtonGroup-root),
+div:has(> .MuiSlider-root),
+div:has(> span > .MuiSlider-root) {
+    display: none !important;
+}
+
+/* =========================================
+   ステータス内部のレイアウト（吹き出し .MuiPaper-elevation6 を完全に除外）
+   ========================================= */
+div[tabindex="0"] > div:has(.MuiAvatar-root) div:has(> .MuiAvatar-root),
+div[tabindex="0"] > div:has(.MuiBadge-root) div:has(> .MuiBadge-root),
+div[tabindex="0"] > div:has(.MuiAvatar-root) div:has(> button > .MuiAvatar-root) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+}
+
+/* ステータス一覧のコンテナ内だけに限定して縦1列・バー幅を適用 */
+div[tabindex="0"] > div:has(.MuiAvatar-root, .MuiBadge-root) div:has(> div > div > .MuiTypography-root) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 3px !important;
+    width: max-content !important;
+    min-width: 100px !important;
+    max-width: none !important;
+}
+
+div[tabindex="0"] > div:has(.MuiAvatar-root, .MuiBadge-root) div:has(> div > div > .MuiTypography-root) > div {
+    display: flex !important;
+    flex-direction: column !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+}
+
+div[tabindex="0"] > div:has(.MuiAvatar-root, .MuiBadge-root) div:has(> div > div > .MuiTypography-root) > div > div:not(:has(.MuiTypography-root)) {
+    display: block !important;
+    width: 100% !important;
+    min-height: 4px !important;
+}
+
+div[tabindex="0"] > div:has(.MuiAvatar-root, .MuiBadge-root) div:has(> .MuiTypography-root) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+}
+
+div[tabindex="0"] > div:has(.MuiAvatar-root, .MuiBadge-root) div:has(> .MuiTypography-root) > .MuiTypography-root {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+}
+
+div[tabindex="0"] > div:has(.MuiAvatar-root, .MuiBadge-root) div:has(> .MuiTypography-root) > .MuiTypography-root:last-child {
+    flex-shrink: 0 !important;
+    text-align: right !important;
+}
+
+/* =========================================
+ 【切り替えスイッチ】ステータスの並び方 
+  ========================================= */
+div:has(> div > span.MuiBadge-root) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    overflow: visible !important;
+
+    /* 横並び */
+   flex-direction: row !important;
+   gap: 20px !important;
+
+}
+
+div:has(> span.MuiBadge-root) {
+    flex-shrink: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+}
