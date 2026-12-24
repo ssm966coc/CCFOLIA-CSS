@@ -1,0 +1,39 @@
+/* =========================================
+   基本設定・背景透過
+   ========================================= */
+body {
+    background-color: rgba(0, 0, 0, 0) !important;
+    margin: 0px auto !important;
+    overflow: hidden !important;
+}
+
+::-webkit-scrollbar {
+    display: none !important;
+}
+
+div[tabindex="0"] {
+    width: 100% !important;
+    right: 0 !important;
+}
+
+body * {
+    visibility: hidden !important;
+}
+
+*:has(img[src*="_dice/"]),
+img[src*="_dice/"] {
+    visibility: visible !important;
+}
+
+.MuiPaper-elevation6 {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+/* =========================================
+   ダイスの透明度調整（0.0 = 完全透明 〜 1.0 = 不透明）
+   ========================================= */
+img[src*="_dice/"] {
+    opacity: 0.7 !important;
+}
