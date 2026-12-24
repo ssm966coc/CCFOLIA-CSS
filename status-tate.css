@@ -1,0 +1,85 @@
+/* =========================================
+   基本設定・背景透過
+   ========================================= */
+body {
+    background-color: rgba(0, 0, 0, 0) !important;
+    margin: 0px auto !important;
+    overflow: hidden !important;
+}
+
+::-webkit-scrollbar {
+    display: none !important;
+}
+
+div[tabindex="0"] {
+    width: 100% !important;
+    right: 0 !important;
+}
+
+body * {
+    visibility: hidden !important;
+}
+
+div[tabindex="0"] > div:has(.MuiAvatar-root),
+div[tabindex="0"] > div:has(.MuiAvatar-root) *,
+div[tabindex="0"] > div:has(.MuiBadge-root),
+div[tabindex="0"] > div:has(.MuiBadge-root) * {
+    visibility: visible !important;
+}
+
+/* =========================================
+   レイアウト調整（アイコン左・上付け ＋ 項目縦1列）
+   ========================================= */
+
+/* 複数キャラを縦1列に並べる */
+div[tabindex="0"] > div:has(.MuiAvatar-root),
+div[tabindex="0"] > div:has(.MuiBadge-root) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important; /* キャラ同士の上下間隔 */
+}
+
+div[tabindex="0"] > div div:has(> .MuiAvatar-root),
+div[tabindex="0"] > div div:has(> .MuiBadge-root),
+div[tabindex="0"] > div div:has(> button > .MuiAvatar-root) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 8px !important; /* アイコンとステータス列の間隔 */
+}
+
+div:has(> div > div > .MuiTypography-root) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 3px !important; /* 項目同士の縦間隔 */
+}
+
+div:has(> div > div > .MuiTypography-root) > div {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: unset !important;
+}
+
+div:has(> .MuiTypography-root) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    line-height: 1.2 !important;
+}
+
+/* =========================================
+   吹き出し・チャット欄・モーダル・ポップアップの非表示
+   ========================================= */
+.MuiPaper-elevation6,
+.MuiDrawer-root.MuiDrawer-docked,
+header.MuiAppBar-positionFixed,
+button.MuiFab-root,
+.MuiSnackbar-root,
+[role="presentation"]:not(.MuiSnackbar-root),
+[role="tooltip"] {
+    display: none !important;
+}
