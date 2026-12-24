@@ -1,0 +1,74 @@
+/* =========================================
+   基本設定・背景透過
+   ========================================= */
+body {
+    background-color: rgba(0, 0, 0, 0) !important;
+    margin: 0px auto !important;
+    overflow: hidden !important;
+}
+
+::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* =========================================
+   盤面（前景・背景・キャラ駒・パネル）の全非表示
+   ========================================= */
+div[tabindex="0"] {
+    width: 100% !important;
+    right: 0 !important;
+}
+
+/* キャラ駒 + スクリーンパネル + 前景（盤面本体を丸ごと非表示） */
+div[style^="touch-action"] {
+    display: none !important;
+}
+
+/* 背景 */
+header.MuiAppBar-positionFixed + div {
+    display: none !important;
+}
+
+/* カットイン */
+div[open] {
+    display: none !important;
+}
+
+/* =========================================
+   固定UI・モーダル類の非表示
+   ========================================= */
+header.MuiAppBar-positionFixed,
+.MuiDrawer-root.MuiDrawer-docked,
+button.MuiFab-root,
+.MuiPaper-elevation5,
+.MuiSnackbar-root,
+[role="presentation"]:not(.MuiSnackbar-root) {
+    display: none !important;
+}
+
+/* =========================================
+   盤面上の残りUI一括非表示
+   ========================================= */
+div[tabindex="0"] > div:not(.MuiPaper-elevation6):not(:has(.MuiPaper-elevation6)) {
+    display: none !important;
+}
+
+/* 発言キャラ */
+.MuiPaper-elevation6 img {
+    display: none !important;
+}
+
+/* =========================================
+   吹き出しのデザイン調整
+   ========================================= */
+.MuiPaper-root {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    border-width: 0px !important;
+    border-radius: 10px !important;
+}
+
+/* ポップアップ */
+[role="tooltip"] > div {
+    font-size: 1.3rem !important;
+    max-width: 1280px !important;
+}
