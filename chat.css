@@ -1,0 +1,165 @@
+@charset "UTF-8";
+
+/* =========================================
+   背景透過とチャット以外の全要素を非表示
+========================================= */
+body {
+  background-color: rgba(0, 0, 0, 0) !important;
+  margin: 0px auto;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* ルームチャットを含むブロック以外をすべて消す */
+#root > div > *:not(:has([role="log"][aria-label="ルームチャット"])) {
+  display: none !important;
+}
+
+/* =========================================
+  チャット欄の不要部分削除と件数制限
+========================================= */
+/* チャット欄全体の横幅と背景透明化 */
+[class*="MuiDrawer-paper"] {
+  width: var(--width) !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+[class*="MuiDrawer-paper"] > header:not(:has([role="tablist"])),
+[class*="MuiDrawer-paper"] > header > *:not(:has([role="tablist"])):not([role="tablist"]),
+hr {
+  display: none !important;
+}
+
+[role="tablist"],
+.MuiTabs-root {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+form div:has(textarea),
+form div:has(input[type="text"]),
+form .MuiFormControl-root,
+form fieldset,
+form .MuiIconButton-root,
+form button:has(svg),
+form button[type="submit"],
+form .MuiButton-root,
+form .MuiTypography-caption,
+form small,
+form a,
+[class*="MuiDrawer-paper"] > div:last-child p,
+[class*="MuiDrawer-paper"] > div:last-child span:not(.MuiAvatar-root *):not(.MuiTab-root *) {
+  display: none !important;
+}
+
+form button:has(img),
+form button:has(.MuiAvatar-root) {
+  display: inline-flex !important;
+}
+
+[role="log"][aria-label="ルームチャット"] > div,
+[role="log"][aria-label="ルームチャット"] > div > div {
+  height: auto !important;
+  min-height: 0 !important;
+  position: static !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+[role="log"][aria-label="ルームチャット"] [data-index] {
+  position: static !important;
+  transform: none !important;
+  height: auto !important;
+  min-height: auto !important;
+  width: 100% !important;
+}
+
+/* 数字の「3」を変えると表示件数を変更可能 */
+[role="log"][aria-label="ルームチャット"] [data-index]:not(:nth-last-child(-n+3)) {
+  display: none !important;
+}
+
+/* =========================================
+   個別のチャット枠・文字デザイン
+========================================= */
+.MuiListItem-root {
+  padding: var(--background-padding);
+  background: var(--background-color);
+  border: solid var(--border-width) var(--border-color);
+  border-radius: var(--border-radius);
+  border-image: var(--border-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  box-sizing: border-box;
+  box-shadow: var(--border-shadow);
+  align-items: center;
+  width: calc(var(--width) - 20px) !important;
+  margin: 5px 10px !important;
+}
+
+.MuiListItemAvatar-alignItemsFlexStart {
+  margin: 0px;
+}
+
+.MuiListItemAvatar-root > div {
+  background: transparent;
+  border-radius: var(--image-radius);
+}
+
+.MuiPaper-root {
+  background-color: transparent;
+}
+
+.MuiTypography-body2 {
+  color: var(--font-color);
+  font-size: var(--font-size);
+}
+
+.MuiListItemText-root {
+  overflow: hidden;
+}
+
+p.MuiTypography-root,
+.MuiTypography-colorTextSecondary {
+  color: var(--font-color);
+  text-shadow: var(--font-color-shadow);
+}
+
+p.MuiTypography-root {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--line-clamp);
+}
+
+.css-1l6qhgm,
+.MuiTypography-colorPrimary {
+  color: var(--font-color-success);
+  text-shadow: var(--font-color-success-shadow);
+}
+
+.css-1j13mke,
+.MuiTypography-colorSecondary {
+  color: var(--font-color-fail);
+  text-shadow: var(--font-color-fail-shadow);
+}
+
+/* キャラクター名・投稿時間の文字設定（発言者名を表示） */
+.MuiListItemText-primary {
+  display: block !important;
+  color: var(--font-color);
+  text-shadow: var(--font-color-shadow);
+  font-weight: bold;
+}
+
+.MuiTypography-caption {
+  color: var(--font-color);
+  text-shadow: var(--font-color-shadow);
+}
