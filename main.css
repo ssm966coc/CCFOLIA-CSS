@@ -1,0 +1,95 @@
+/* =========================================
+   基本設定・透過
+   ========================================= */
+body {
+    background-color: rgba(0, 0, 0, 0) !important;
+    margin: 0px auto !important;
+    overflow: hidden !important;
+}
+
+::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* =========================================
+   盤面（背景・駒・スクリーンパネル）の調整
+   ========================================= */
+div[tabindex="0"] {
+    width: 100% !important;
+    right: 0 !important;
+}
+
+div[style^="touch-action"] > div[style^="transform: translate"] > div[style^="transform: scale"] > div:first-child {
+    outline: unset !important;
+}
+
+[role="tooltip"] > div {
+    font-size: 1.3rem !important;
+    max-width: 1280px !important;
+}
+
+/* =========================================
+   固定UI・モーダル類の非表示
+   ========================================= */
+/* 吹き出し+ダイス */
+.MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation6 {
+    display: none !important;
+}
+
+/* チャット欄 */
+.MuiDrawer-root.MuiDrawer-docked {
+    display: none !important;
+}
+
+/* 鉛筆マーク */
+button.MuiFab-root {
+    display: none !important;
+}
+
+/* ヘッダー */
+header.MuiAppBar-positionFixed {
+    display: none !important;
+}
+
+/* 工事中とかのアナウンス */
+[role="presentation"]:not(.MuiSnackbar-root) {
+    display: none !important;
+}
+
+/* 監視モード */
+.MuiSnackbar-root {
+    display: none !important;
+}
+
+/* タイマー */
+.MuiPaper-elevation5 {
+    display: none !important;
+}
+
+/* 新ダイス */
+div[style="position: relative; width: 100%; height: 100%; overflow: hidden;"] {
+    display: none !important;
+}
+
+
+/* 音量バー */
+#root > div > div[tabindex="0"] > div:has(.MuiSlider-root) {
+    display: none !important;
+}
+
+/* 拡大縮小 */
+#root > div > div[tabindex="0"] > div:has(.MuiButtonGroup-root),
+#root > div > div[tabindex="0"] > div:has(> button > svg) {
+    display: none !important;
+}
+
+/* ステータス */
+#root > div > div[tabindex="0"] > div:has(.MuiAvatar-root),
+#root > div > div[tabindex="0"] > div:has(.MuiBadge-root) {
+    display: none !important;
+}
+
+/* Ctrl + ドラッグ */
+div:has(> button[aria-label="Ctrl + ドラッグ"]) {
+    display: none !important;
+}
